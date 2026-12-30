@@ -13,7 +13,8 @@ This folder is the source of truth for Mobile DevKit's product and engineering d
 - [Keyboard shortcuts](KEYBOARD_SHORTCUTS.md) — proposed desktop bindings.
 - [Accessibility](ACCESSIBILITY.md) — keyboard, screen-reader and visual requirements.
 - [Onboarding](ONBOARDING.md) — first-run experience.
-- [Roadmap](ROADMAP.md) — phased delivery plan.
+- [Roadmap](ROADMAP.md) — full product vision and long-term phases.
+- [Delivery milestones](MILESTONES.md) — implementation sequence, deliverables and exit criteria.
 
 ## Engineering foundation and integrations
 - [Technical architecture](TECHNICAL_ARCHITECTURE.md) — application boundaries and runtime.
