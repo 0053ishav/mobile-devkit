@@ -1,0 +1,15 @@
+name: PHMS validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: 0053ishav/phms/.github/workflows/reusable-validate.yml@v0.1.0
