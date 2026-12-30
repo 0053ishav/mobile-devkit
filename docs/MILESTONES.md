@@ -218,53 +218,188 @@ milestones:
     status: planned
     goal: "Establish a reproducible development and packaging baseline."
     deliverables: ["Tauri 2 + React + TypeScript + Rust scaffold", "Windows setup and documented toolchain", "Formatting, linting, type checking, Rust tests and CI", "Application shell, navigation, theme tokens and error boundary", "App data directory and SQLite bootstrap", "Redacted logging framework", "Windows installer/package proof of concept"]
-    exit_criteria: ["Clean Windows setup can run the app", "CI builds and tests on supported Windows runner", "App starts/closes cleanly and persists a versioned database", "No secrets in source or test logs", "Installer install/uninstall does not touch user project files"]
+    exit_criteria:
+      - id: "m0-foundation-c01"
+        description: "Clean Windows setup can run the app"
+        status: pending
+      - id: "m0-foundation-c02"
+        description: "CI builds and tests on supported Windows runner"
+        status: pending
+      - id: "m0-foundation-c03"
+        description: "App starts/closes cleanly and persists a versioned database"
+        status: pending
+      - id: "m0-foundation-c04"
+        description: "No secrets in source or test logs"
+        status: pending
+      - id: "m0-foundation-c05"
+        description: "Installer install/uninstall does not touch user project files"
+        status: pending
   - id: m1-runtime-contracts
     title: "Engineering contracts and runtime foundation"
     status: planned
     goal: "Make frontend/backend collaboration predictable before feature modules grow."
     deliverables: ["Versioned command/request/response contracts and fixtures", "Event envelope, sequencing and reconnect/snapshot rules", "Windows process-tree supervisor", "Structured error catalog", "Compatibility detection and tested toolchain matrix", "Typed job state, cancellation and durable snapshots", "Security review of paths, process execution and secrets"]
-    exit_criteria: ["Typed commands and events work without ad-hoc payloads", "Supervisor handles stdout/stderr, Unicode, large output, timeout and cancellation", "Cancellation terminates owned children and reports cleanup", "Event gaps/duplicates recover through snapshots", "Stable machine-readable errors; no secrets in logs/events", "Contract, process and error tests pass in CI"]
+    exit_criteria:
+      - id: "m1-runtime-contracts-c01"
+        description: "Typed commands and events work without ad-hoc payloads"
+        status: pending
+      - id: "m1-runtime-contracts-c02"
+        description: "Supervisor handles stdout/stderr, Unicode, large output, timeout and cancellation"
+        status: pending
+      - id: "m1-runtime-contracts-c03"
+        description: "Cancellation terminates owned children and reports cleanup"
+        status: pending
+      - id: "m1-runtime-contracts-c04"
+        description: "Event gaps/duplicates recover through snapshots"
+        status: pending
+      - id: "m1-runtime-contracts-c05"
+        description: "Stable machine-readable errors; no secrets in logs/events"
+        status: pending
+      - id: "m1-runtime-contracts-c06"
+        description: "Contract, process and error tests pass in CI"
+        status: pending
   - id: m2-project-workspace
     title: "Project workspace and Expo intelligence"
     status: planned
     goal: "Register Expo/React Native projects and explain readiness without changing them."
     deliverables: ["Multi-project registration and workspace switcher", "Read-only Expo managed/CNG, prebuilt and bare RN detection", "Monorepo/package-manager/lockfile detection", "Node, package manager, Expo SDK, JDK, Android SDK, Gradle and ADB diagnostics", "Project overview, settings and local preferences", "Compatibility warnings and setup guidance"]
-    exit_criteria: ["Fixture projects classified with evidence and confidence", "Inspection does not modify project files or execute project scripts", "Missing, incompatible and unknown tools distinguished", "Project switching updates all project-scoped data", "Permission errors, malformed config, Unicode paths and monorepos tested"]
+    exit_criteria:
+      - id: "m2-project-workspace-c01"
+        description: "Fixture projects classified with evidence and confidence"
+        status: pending
+      - id: "m2-project-workspace-c02"
+        description: "Inspection does not modify project files or execute project scripts"
+        status: pending
+      - id: "m2-project-workspace-c03"
+        description: "Missing, incompatible and unknown tools distinguished"
+        status: pending
+      - id: "m2-project-workspace-c04"
+        description: "Project switching updates all project-scoped data"
+        status: pending
+      - id: "m2-project-workspace-c05"
+        description: "Permission errors, malformed config, Unicode paths and monorepos tested"
+        status: pending
   - id: m3-android-build-centre
     title: "Local Android build centre"
     status: planned
     goal: "Build installable APKs and distributable AABs on Windows."
     deliverables: ["Build plan/preflight and approval for mutations", "Native Gradle Wrapper integration", "Expo Prebuild flow with reviewable diff and confirmation", "Debug APK, release APK and AAB profiles", "Build variant/flavor and environment profiles", "Signing lifecycle and OS-backed credentials", "Live output, progress, cancellation and history", "Artifact discovery, validation, metadata and checksums"]
-    exit_criteria: ["Supported Expo sample produces valid APK", "Supported release configuration produces valid AAB", "Artifact and signing fingerprint validation without key exposure", "Signing secrets absent from SQLite, logs, events and command-line arguments", "No Prebuild/destructive clean without approval", "Failed/cancelled builds leave no orphan processes and preserve project data", "Builds reproducible from documented profiles"]
+    exit_criteria:
+      - id: "m3-android-build-centre-c01"
+        description: "Supported Expo sample produces valid APK"
+        status: pending
+      - id: "m3-android-build-centre-c02"
+        description: "Supported release configuration produces valid AAB"
+        status: pending
+      - id: "m3-android-build-centre-c03"
+        description: "Artifact and signing fingerprint validation without key exposure"
+        status: pending
+      - id: "m3-android-build-centre-c04"
+        description: "Signing secrets absent from SQLite, logs, events and command-line arguments"
+        status: pending
+      - id: "m3-android-build-centre-c05"
+        description: "No Prebuild/destructive clean without approval"
+        status: pending
+      - id: "m3-android-build-centre-c06"
+        description: "Failed/cancelled builds leave no orphan processes and preserve project data"
+        status: pending
+      - id: "m3-android-build-centre-c07"
+        description: "Builds reproducible from documented profiles"
+        status: pending
   - id: m4-device-manager
     title: "Device manager"
     status: planned
     goal: "Connect local build output to Android devices and emulators."
     deliverables: ["ADB discovery and configurable platform-tools path", "USB/wireless states and authorization guidance", "Emulator discovery and launch", "Install, launch, force-stop and uninstall", "Device details and screenshot capture"]
-    exit_criteria: ["Physical device and emulator discovered accurately", "APK installation and launch work", "Unauthorized/offline/disconnected states have actionable errors", "Supported operations are cancellable", "Destructive actions identify target and require confirmation where appropriate"]
+    exit_criteria:
+      - id: "m4-device-manager-c01"
+        description: "Physical device and emulator discovered accurately"
+        status: pending
+      - id: "m4-device-manager-c02"
+        description: "APK installation and launch work"
+        status: pending
+      - id: "m4-device-manager-c03"
+        description: "Unauthorized/offline/disconnected states have actionable errors"
+        status: pending
+      - id: "m4-device-manager-c04"
+        description: "Supported operations are cancellable"
+        status: pending
+      - id: "m4-device-manager-c05"
+        description: "Destructive actions identify target and require confirmation where appropriate"
+        status: pending
   - id: m5-inspector-diagnostics
     title: "Inspector and diagnostics"
     status: planned
     goal: "Reduce debugging time after a build is installed."
     deliverables: ["Logcat streaming, filters, search and export", "Crash/stack-trace presentation and grouping", "Metro integration and lifecycle", "React Native DevTools integration", "Redacted diagnostic bundle export", "Bounded log storage and retention"]
-    exit_criteria: ["High-volume logs remain responsive and bounded", "Log filtering/search/export does not leak configured secrets", "Process sessions stop and do not outlive app unexpectedly", "Diagnostic bundles are previewable and user-initiated"]
+    exit_criteria:
+      - id: "m5-inspector-diagnostics-c01"
+        description: "High-volume logs remain responsive and bounded"
+        status: pending
+      - id: "m5-inspector-diagnostics-c02"
+        description: "Log filtering/search/export does not leak configured secrets"
+        status: pending
+      - id: "m5-inspector-diagnostics-c03"
+        description: "Process sessions stop and do not outlive app unexpectedly"
+        status: pending
+      - id: "m5-inspector-diagnostics-c04"
+        description: "Diagnostic bundles are previewable and user-initiated"
+        status: pending
   - id: m6-release-management
     title: "Release management"
     status: planned
     goal: "Make release preparation repeatable and verifiable."
     deliverables: ["Version name/code inspection and controlled editing", "Git status/branch checks", "Changelog and release-note drafting", "Release archive/history and artifact/signature validation", "Publishing integration research before implementation"]
-    exit_criteria: ["Readiness report identifies version, branch, signing and artifact status", "Version-file changes previewed and approved", "Release notes do not invent changes", "Publishing requires explicit confirmation and auditable results"]
+    exit_criteria:
+      - id: "m6-release-management-c01"
+        description: "Readiness report identifies version, branch, signing and artifact status"
+        status: pending
+      - id: "m6-release-management-c02"
+        description: "Version-file changes previewed and approved"
+        status: pending
+      - id: "m6-release-management-c03"
+        description: "Release notes do not invent changes"
+        status: pending
+      - id: "m6-release-management-c04"
+        description: "Publishing requires explicit confirmation and auditable results"
+        status: pending
   - id: m7-workflow-automation
     title: "Workflow automation and environment profiles"
     status: planned
     goal: "Reduce repeated manual steps without sacrificing control."
     deliverables: ["Environment profiles and safe .env editing with diff", "Saved build workflows and templates", "Build-then-install/validate sequences", "User-approved scripts and execution boundaries"]
-    exit_criteria: ["Workflow steps typed, inspectable and cancellable", "Secrets masked and excluded from exported workflows", "Scripts require approval and run without elevation by default", "Partial failure reports completed and skipped steps accurately"]
+    exit_criteria:
+      - id: "m7-workflow-automation-c01"
+        description: "Workflow steps typed, inspectable and cancellable"
+        status: pending
+      - id: "m7-workflow-automation-c02"
+        description: "Secrets masked and excluded from exported workflows"
+        status: pending
+      - id: "m7-workflow-automation-c03"
+        description: "Scripts require approval and run without elevation by default"
+        status: pending
+      - id: "m7-workflow-automation-c04"
+        description: "Partial failure reports completed and skipped steps accurately"
+        status: pending
   - id: m8-public-beta
     title: "Product hardening and public beta"
     status: planned
     goal: "Make the core local developer workflow reliable for external users."
     deliverables: ["Accessibility and keyboard-navigation audit", "Installer/update security and release signing", "Backup/recovery verification", "Privacy disclosures and support process", "Evidence-based compatibility expansion", "User documentation, issue templates and support diagnostics"]
-    exit_criteria: ["Release checklist passes on clean Windows environments", "Upgrade, rollback/recovery and migration paths tested", "No unresolved critical/high security or data-loss defects", "Core flows usable with keyboard and screen reader", "Compatibility claims match CI evidence"]
+    exit_criteria:
+      - id: "m8-public-beta-c01"
+        description: "Release checklist passes on clean Windows environments"
+        status: pending
+      - id: "m8-public-beta-c02"
+        description: "Upgrade, rollback/recovery and migration paths tested"
+        status: pending
+      - id: "m8-public-beta-c03"
+        description: "No unresolved critical/high security or data-loss defects"
+        status: pending
+      - id: "m8-public-beta-c04"
+        description: "Core flows usable with keyboard and screen reader"
+        status: pending
+      - id: "m8-public-beta-c05"
+        description: "Compatibility claims match CI evidence"
+        status: pending
 ```
