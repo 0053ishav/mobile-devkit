@@ -1,0 +1,211 @@
+# Delivery Milestones
+
+**Status: Baseline delivery plan — planning targets, not committed dates.**  
+This file defines implementation milestones and their exit gates. The [product roadmap](ROADMAP.md) describes the full long-term product; this document turns the near-term work into verifiable engineering increments.
+
+## Delivery rules
+
+- Deliver in dependency order; do not start downstream integration before its contracts and safety boundaries are agreed.
+- Every milestone produces working, testable software—not documentation or UI mockups alone.
+- Keep Windows as the first supported desktop platform and Expo/React Native as the first project ecosystem.
+- Prefer local-first operation. Cloud, AI and telemetry are not prerequisites for core functionality.
+- No milestone is complete while critical security issues, data-loss risks or unhandled process-cleanup failures remain.
+- Track work as GitHub issues grouped under milestone labels/projects. Dates are assigned only after sizing and capacity are known.
+
+## Milestone 0 — Repository and application foundation
+
+**Goal:** Establish a reproducible development and packaging baseline.
+
+### Deliverables
+- Tauri 2 + React + TypeScript + Rust workspace scaffold.
+- Windows development setup and documented toolchain.
+- Formatting, linting, type checking, Rust tests and CI workflow.
+- Application shell, navigation, theme tokens and error boundary.
+- App data directory and SQLite connection/migration bootstrap.
+- Logging framework with secret/path redaction.
+- Windows installer/package proof of concept.
+
+### Exit criteria
+- A clean Windows machine can follow setup documentation and run the app.
+- CI builds and tests the application on the supported Windows runner.
+- App starts, opens/closes cleanly and persists a versioned local database.
+- No secrets are committed or emitted in test logs.
+- Installer can be installed and uninstalled without touching user project files.
+
+## Milestone 1 — Engineering contracts and runtime foundation
+
+**Goal:** Make frontend/backend collaboration predictable before feature modules grow.
+
+### Deliverables
+- Versioned command/request/response contracts and shared fixtures.
+- Event envelope, event types, sequencing and reconnect/snapshot rules.
+- Central process supervisor with Windows process-tree ownership.
+- Structured error catalog mapped to UI remediation.
+- Compatibility detection and initial tested toolchain matrix.
+- Typed job state model, cancellation and durable job snapshots.
+- Security review of path validation, process execution and secret handling.
+
+### Exit criteria
+- Frontend can invoke typed commands and consume typed events without ad-hoc payloads.
+- Process supervisor handles stdout/stderr, Unicode, large output, timeout and cancellation.
+- Cancellation terminates owned child processes and reports cleanup outcome.
+- Event gaps/duplicates are recoverable through job snapshots.
+- Errors are stable machine-readable codes; no secret values enter logs/events.
+- Contract, process and error tests pass in CI.
+
+## Milestone 2 — Project workspace and Expo intelligence
+
+**Goal:** Register Expo/React Native projects and explain their readiness without changing them.
+
+### Deliverables
+- Multi-project registration and workspace switcher.
+- Read-only project detection for Expo managed/CNG, prebuilt and bare RN.
+- Monorepo/package-manager/lockfile detection.
+- Node, package manager, Expo SDK, JDK, Android SDK, Gradle and ADB diagnostics.
+- Project overview, settings and persisted local preferences.
+- Compatibility warnings and actionable setup guidance.
+
+### Exit criteria
+- Supported fixture projects are classified with evidence and confidence.
+- Registration and inspection do not modify project files or execute project scripts.
+- Missing, incompatible and unknown tools are clearly distinguished.
+- Project switching updates all project-scoped data; no hard-coded project assumptions.
+- Permission errors, malformed config, Unicode paths and monorepos are tested.
+
+## Milestone 3 — Local Android build centre
+
+**Goal:** Build installable APKs and distributable AABs on the developer's Windows machine.
+
+### Deliverables
+- Build plan/preflight and explicit approval for project mutations.
+- Existing-native-project Gradle Wrapper integration.
+- Expo Prebuild-assisted flow with reviewable plan/diff and explicit confirmation.
+- Debug APK, release APK and AAB build profiles.
+- Build variant/flavor selection and environment profiles.
+- Signing profile lifecycle and OS-backed credential storage.
+- Live output, progress, cancellation and build history.
+- Artifact discovery, validation, metadata and checksums.
+
+### Exit criteria
+- A supported sample Expo project produces a valid APK locally.
+- A supported release configuration produces a valid AAB.
+- Artifacts are validated; signing certificate/fingerprint is displayed without exposing key material.
+- Signing secrets never appear in SQLite, logs, events or command-line arguments.
+- No Prebuild or destructive clean runs without explicit user approval.
+- Failed/cancelled builds leave no orphaned owned processes and preserve project data.
+- Build results are reproducible from documented profiles on the supported matrix.
+
+## Milestone 4 — Device manager
+
+**Goal:** Connect local build output to Android devices and emulators.
+
+### Deliverables
+- ADB discovery and configurable platform-tools path.
+- USB/wireless device states and authorization guidance.
+- Emulator discovery and launch where supported.
+- Install, launch, force-stop and uninstall actions.
+- Device details and screenshot capture.
+
+### Exit criteria
+- Physical device and emulator are discovered with accurate state.
+- APK installation and launch work on supported devices.
+- Unauthorized/offline/disconnected states have actionable errors.
+- Device operations are cancellable where the underlying tool supports it.
+- Destructive actions clearly identify the target device/app and require confirmation where appropriate.
+
+## Milestone 5 — Inspector and diagnostics
+
+**Goal:** Reduce debugging time after a build is installed.
+
+### Deliverables
+- Logcat streaming, filters, search and export.
+- Crash/stack-trace presentation and grouping.
+- Metro process integration and lifecycle.
+- React Native DevTools launch/integration.
+- Redacted diagnostic bundle export.
+- Bounded log storage and retention controls.
+
+### Exit criteria
+- High-volume logs remain responsive and bounded.
+- Logs can be filtered, searched and exported without leaking configured secrets.
+- Process sessions can be stopped and do not outlive the app unexpectedly.
+- Diagnostic bundles are previewable and user-initiated.
+
+## Milestone 6 — Release management
+
+**Goal:** Make release preparation repeatable and verifiable.
+
+### Deliverables
+- Version name/code inspection and controlled editing.
+- Git status/branch checks.
+- Changelog and release-note drafting.
+- Release archive/history and artifact/signature validation.
+- Publishing integration research; implement only after provider/API and credential review.
+
+### Exit criteria
+- Release readiness report identifies version, branch, signing and artifact status.
+- Changes to project version files are previewed and approved.
+- Release notes do not invent commits or changes.
+- Publishing actions require explicit confirmation and auditable results.
+
+## Milestone 7 — Workflow automation and environment profiles
+
+**Goal:** Reduce repeated manual steps without sacrificing control.
+
+### Deliverables
+- Environment profile management and safe .env editing with diff.
+- Saved build workflows and templates.
+- Build-then-install/validate sequences.
+- User-approved scripts and execution boundaries.
+
+### Exit criteria
+- Workflow steps are typed, inspectable and cancellable.
+- Secrets are masked and never included in exported workflow definitions.
+- Scripts require explicit trust/approval and run without elevation by default.
+- Partial failure reports completed and skipped steps accurately.
+
+## Milestone 8 — Product hardening and public beta
+
+**Goal:** Make the core local developer workflow reliable for external users.
+
+### Deliverables
+- Accessibility and keyboard-navigation audit.
+- Installer/update security and release signing.
+- Backup/recovery verification for app-managed data.
+- Privacy disclosures and support process.
+- Compatibility expansion based on test evidence.
+- User documentation, issue templates and support diagnostics.
+
+### Exit criteria
+- Release checklist passes on clean Windows environments.
+- Upgrade, rollback/recovery and migration paths are tested.
+- No unresolved critical/high security or data-loss defects.
+- Core flows are usable with keyboard and screen reader.
+- Supported compatibility claims match CI evidence.
+
+## Later milestones — post-beta product expansion
+
+These are strategic tracks, not prerequisites for the first useful release:
+
+- **Advanced developer experience:** performance/memory integrations, artifact inspection, build comparison, configuration health and localization.
+- **AI assistance:** opt-in log analysis and remediation drafts with data preview, redaction and human approval.
+- **Plugin ecosystem:** permissioned extension API after threat modelling and review.
+- **Pro/team/cloud:** optional accounts, shared non-secret metadata and team release coordination.
+- **Platform expansion:** macOS and Linux after demand and platform-specific validation.
+
+## Cross-milestone definition of done
+
+Every feature must include:
+- Acceptance criteria linked to PRD/technical specs.
+- Unit, integration and relevant Windows end-to-end tests.
+- Structured errors, logs and recovery behaviour.
+- Security/privacy review proportional to risk.
+- Accessibility and UX states (loading, empty, error, success).
+- Updated docs, compatibility notes and release notes where relevant.
+- No silent project mutation, credential exposure or unowned background process.
+
+## Dependency overview
+
+`M0 → M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8`
+
+Some work can overlap after interfaces are stable: design-system/accessibility work can progress alongside M0–M2; release engineering can begin during M0; later AI/cloud/plugin work must remain behind their security and privacy gates.
