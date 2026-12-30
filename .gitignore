@@ -1,0 +1,33 @@
+# Node
+node_modules/
+.pnpm-store/
+dist/
+build/
+
+# Rust / Tauri
+target/
+src-tauri/target/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+credentials/
+secrets/
+
+# Local app data and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+artifacts/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
